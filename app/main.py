@@ -7,7 +7,7 @@ into the HTTP response: a status code, headers and a body.
 import json
 import os
 
-MESSAGE = "Hello from the NVIT CI/CD lab!"
+MESSAGE = "Hello from the NVIT CI/CD lab - version 2!"
 
 
 def handler(event, context):
@@ -23,6 +23,12 @@ def handler(event, context):
 
     if path == "/health":
         return _response(200, {"status": "ok"})
+
+    if path == "/greet":
+        # Read ?name=... from the query string; default to "friend"
+        query = event.get("queryStringParameters") or {}
+        name = query.get("name", "friend")
+        return _response(200, {"greeting": f"Hello, {name}!"})
 
     return _response(404, {"error": f"not found: {path}"})
 

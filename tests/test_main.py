@@ -26,3 +26,15 @@ def test_health_is_ok():
 def test_unknown_path_is_404():
     status, _ = call("/nope")
     assert status == 404
+
+
+def test_greet_uses_the_name():
+    status, body = call("/greet", {"name": "Iurii"})
+    assert status == 200
+    assert body == {"greeting": "Hello, Iurii!"}
+
+
+def test_greet_without_a_name():
+    status, body = call("/greet")
+    assert status == 200
+    assert body == {"greeting": "Hello, friend!"}
