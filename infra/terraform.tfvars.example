@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and fill in (terraform.tfvars is not committed)
+github_owner = "<your-github-username>"
+github_repo  = "nvit-cicd-lab"
+region       = "us-east-2"
+
+# Set to false if `aws iam list-open-id-connect-providers` already shows
+# token.actions.githubusercontent.com in your account
+create_oidc_provider = true
