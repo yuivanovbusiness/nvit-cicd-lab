@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# Rollback: a button in the Actions tab that points PROD at an older version.
+# Nothing is rebuilt: the alias just moves.
+# ---------------------------------------------------------------------------
+name: rollback-prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Lambda version number to put back in prod (e.g. 3)"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: prod
+    env:
+      FUNCTION_NAME: ${{ vars.FUNCTION_NAME }}
+      TARGET_VERSION: ${{ inputs.version }} # via env: never pasted into the script
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Move the prod alias back
+        run: |
+          aws lambda update-alias --function-name "$FUNCTION_NAME" \
+            --name prod --function-version "$TARGET_VERSION" > /dev/null
+          echo "Prod now runs Lambda version $TARGET_VERSION" \
+            >> "$GITHUB_STEP_SUMMARY"
+      - name: Smoke test
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 5 \
+            "${{ vars.APP_URL }}health"
