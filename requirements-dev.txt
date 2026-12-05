@@ -1,0 +1,3 @@
+# Tools for development and CI only. The app itself needs no libraries.
+pytest==9.2.0
+ruff==0.17.6

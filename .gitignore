@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Build outputs
+*.zip
+infra/build/
+
+# Terraform: downloads, state and personal values
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+infra/terraform.tfvars
+
+# OS / editor
+.DS_Store
+.vscode/
